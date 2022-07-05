@@ -2,7 +2,7 @@
 
 ### HTTP request
 
-- GET /api/messages HTTP/1.1
+- GET {host}/api/messages?page={}&size={} HTTP/1.1
 
 - Accept: application/json
 
