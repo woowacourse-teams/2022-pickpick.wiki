@@ -105,12 +105,12 @@ BooleanBuilder builder = createFindMessagesCondition(slackMessageRequest);
 createFindMessagesCondition 메서드 내부 중 일부를 살펴보겠습니다.
 
 ```java
-    BooleanBuilder builder = new BooleanBuilder();
+BooleanBuilder builder = new BooleanBuilder();
 
-    String keyword = slackMessageRequest.getKeyword();
-    if (StringUtils.hasText(keyword)) {
-        builder.and(QMessage.message.text.contains(keyword));
-    }
+String keyword = slackMessageRequest.getKeyword();
+if (StringUtils.hasText(keyword)) {
+    builder.and(QMessage.message.text.contains(keyword));
+}
 ```
 
 하나의 BooleanBuilder를 선언한 뒤에,
@@ -144,9 +144,9 @@ like %keyword% 와 같은 문장을 Java의 contains와 같이 직관적으로 �
 
 다만 3번의 경우 다소 복잡하여 아래에 추가로 정리합니다.
 
-3-1. 메시지 아이디만 전달됐을 때 - 메시지 아이디 기준 적용
-3-2. 날짜만 전달됐을 때 - 날짜 기준 적용
-3-3. 둘 다 전달됐을 때 - 메시지 아이디 기준 적용
+3-1. 메시지 아이디만 전달됐을 때 - 메시지 아이디 기준 적용<br>
+3-2. 날짜만 전달됐을 때 - 날짜 기준 적용<br>
+3-3. 둘 다 전달됐을 때 - 메시지 아이디 기준 적용<br>
 
 <br>
 
@@ -158,17 +158,17 @@ like %keyword% 와 같은 문장을 Java의 contains와 같이 직관적으로 �
 ### 동적 쿼리 상세
 
 ```java
-    private BooleanExpression channelIdsIn(final List<Long> channelIds) {
-        return QMessage.message.channel.id.in(channelIds);
+private BooleanExpression channelIdsIn(final List<Long> channelIds) {
+    return QMessage.message.channel.id.in(channelIds);
+}
+
+private BooleanExpression textContains(final String keyword) {
+    if (StringUtils.hasText(keyword)) {
+        return QMessage.message.text.contains(keyword);
     }
 
-    private BooleanExpression textContains(final String keyword) {
-        if (StringUtils.hasText(keyword)) {
-            return QMessage.message.text.contains(keyword);
-        }
-
-        return null;
-    }
+    return null;
+}
 ```
 
 <br>
