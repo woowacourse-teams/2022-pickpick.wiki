@@ -124,11 +124,11 @@ like %keyword% 와 같은 문장을 Java의 contains와 같이 직관적으로 �
 > 이하 내용은 아직 코드에 반영되지 않았고 리팩터링 가능성을 제시하는 정도로 이해해주시면 감사하겠습니다.
 
 ```java
-    private BooleanExpression meetAllConditions(final SlackMessageRequest request) {
+private BooleanExpression meetAllConditions(final SlackMessageRequest request) {
     return channelIdsIn(request.getChannelIds())
         .and(textContains(request.getKeyword()))
         .and(messageIdOrDateCondition(request.getMessageId(), request.getDate(), request.isNeedPastMessage()));
-    }
+}
 ```
 
 전체 검색 조건을 위와 같이 추출해보았습니다.
