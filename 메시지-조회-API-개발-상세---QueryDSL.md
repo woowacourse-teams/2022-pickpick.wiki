@@ -54,6 +54,27 @@ compileQuerydsl {
 
 <br><br>
 
+### JpaQueryFactory 스프링 빈 등록하기
+
+- 아래와 같이 스프링 빈으로 등록해두면, 필요한 곳에서 JpaQueryFactory를 생성자 주입받아 사용할 수 있습니다.
+
+```java
+@Configuration
+public class QuerydslConfig {
+
+    @PersistenceContext
+    private EntityManager entityManager;
+
+    @Bean
+    public JPAQueryFactory jpaQueryFactory() {
+        return new JPAQueryFactory(entityManager);
+    }
+}
+```
+
+
+<br><br>
+
 ### compileQuerydsl
 
 <img src="https://user-images.githubusercontent.com/62681566/180542636-16176544-7c80-4b9a-98b0-348315bb610b.png" width="300px">
