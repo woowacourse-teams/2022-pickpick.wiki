@@ -90,6 +90,55 @@ jobs:
 
 <br><br>
 
+# 적용 결과
+
+- PR 생성 시 빌드 테스트 수행중인 모습
+<img src="https://user-images.githubusercontent.com/62681566/180841661-6a0f6477-1eed-479b-8ea4-9bf5c79cff6b.png" width="500px">
+
+<br><br><br>
+
+- Actions 메뉴에 진입하여 진행된 로그 확인하는 모습
+<img src="https://user-images.githubusercontent.com/62681566/180842026-d41be80b-863f-4631-bd7d-91a79a7b467c.png" width="500px">
+
+<br><br><br>
+
+- 테스트 실패하여 Slack에 알림이 온 모습
+<img src="https://user-images.githubusercontent.com/62681566/180842117-c4b0d0d9-eada-4658-882c-64c9cbfd11a3.png" width="300px">
+
+<br><br><br>
+
+- 정상 성공한 모습
+<img src="https://user-images.githubusercontent.com/62681566/180842223-98e280bf-2db0-4bc2-b9e1-ab95c2403200.png" width="400px">
+
+<br><br><br>
+
+- Slack으로 정상 알림이 온 모습
+<img src="https://user-images.githubusercontent.com/62681566/180842333-83a92e0c-18ae-44bb-b09d-edf6027c5154.png" width="300px">
+
+<br><br><br>
+
+# Slack 연동을 위한 웹훅 주소 설정 방법
+
+- 알림을 받을 채널을 Slack 워크스페이스에서 생성
+- https://api.slack.com 접속
+- Your Apps 를 통해 설정하고자 하는 Slack App으로 진입
+- 좌측 메뉴 중 Incoming Webhooks 선택
+- 토클 버튼이 비활성화 되어있다면 클릭하여 활성화 처리
+- Add New Webhook to Workspace 버튼을 눌러 알림 받을 채널을 설정
+- 생성된 Webhook URL을 Github Repository 에 Secret으로 설정한 후, yml파일에서 이를 참조하도록 구성
+
+<br><br><br>
+
+# Github Repository Secret 설정 방법
+
+<img src="https://user-images.githubusercontent.com/62681566/180843167-50f3f57c-f449-4176-b72e-920964cbe2df.png" width="500px">
+<br>
+<img src="https://user-images.githubusercontent.com/62681566/180843233-4b8aee46-94a1-44ac-9a79-4b414cfb2d6a.png" width="500px">
+<br>
+<img src="https://user-images.githubusercontent.com/62681566/180843321-4e0358df-6a03-46cf-be67-987438825bed.png" width="500px">
+
+<br><br><br>
+
 # 참고 자료
 
 
