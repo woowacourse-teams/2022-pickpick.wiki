@@ -116,7 +116,7 @@ tasks.named('test') {
 
 ```
 <br><br><br><br>
-## 2. 도와주는 코드인 RestDocsConfiguration, RestDocsTestSupport 작성
+## 2. controller test 패키지 내부에 RestDocsConfiguration, RestDocsTestSupport 작성
 
 `/test/java/com.pickpick/controller/RestDocsConfiguration.class`
 
