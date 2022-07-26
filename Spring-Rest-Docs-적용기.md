@@ -4,10 +4,20 @@
 본 문서는 아래와 같은 목차를 갖습니다.
 
 1. Rest Docs 간단 설명
-2. 프로젝트에 Rest Docs 적용 방법 설명
- a. build.gradle에 Rest Docs 관련 의존성을 추가한다. 
-b. test/controller 패키지 내부에 RestDocsSupport.class, RestDocsConfiguration.class 파일을 생성한다.
-c. tc를 생성합니다.
+2. 프로젝트에 Rest Docs 적용 방법 설명 <br>
+a. build.gradle에 Rest Docs 관련 의존성을 추가한다. <br>
+b. test/controller 패키지 내부에 RestDocsSupport.class, RestDocsConfiguration.class 파일을 생성한다. <br>
+c. 컨트롤러 테스트 코드를 작성한다. <br>
+d. 테스트 코드를 실행한 후, `build/generated-snippets` 하위에 `.adoc` 문서들이 추가된 것을 확인한다. <br>
+e. `src/docs/asciidocs/pickpick-api.adoc` 문서를 생성하고 `operation::...(생략)` 등 api docs를 작성한다.  <br>
+f. `.adoc`을 작성 완료하면 build 하여 문서를 생성한다.<br>
+3. `pickpick-api.adoc` 문서의 항목 중 `operation::(생략)[snippets=(....)]` snippets에 작성해야할 항목에 대한 설명 <br>
+a. HttpRequest, HttpResponse <br>
+b. PathParameters(PathVariable) <br>
+c. RequestParameters(RequestParam) <br>
+d. RequestFields(RequestBody) <br>
+e. ResponseFields(ResponseBody) <br>
+f. RequestHeaders <br>
 
 
 <br><br><br><br>
@@ -106,7 +116,7 @@ tasks.named('test') {
 
 ```
 <br><br><br><br>
-## 도와주는 코드인 RestDocsConfiguration, RestDocsTestSupport 작성
+## 2. 도와주는 코드인 RestDocsConfiguration, RestDocsTestSupport 작성
 
 `/test/java/com.pickpick/controller/RestDocsConfiguration.class`
 
@@ -168,7 +178,7 @@ class RestDocsTestSupport {
 
 ㄴ> 이 클래스는 앞으로 rest docs에서 사용할 controller test에서 상속받아서 사용할 것이다.
 <br><br><br><br>
-## 테스트 코드 작성
+## 3. 테스트 코드 작성
 
 ```java
 @Sql({"/truncate.sql", "/channel.sql", "/channel-subscription.sql"})
@@ -197,14 +207,14 @@ class ChannelControllerTest extends RestDocsTestSupport {
 
 .andDo() 내부 함수에서 requestHeaders, responseFields 등으로 docs에 대한 설정을 해준다.
 <br><br><br><br>
-# .adoc 파일 자동 생성된 것 확인
+## 4. .adoc 파일 자동 생성된 것 확인
 ![1](https://user-images.githubusercontent.com/55357130/180811475-d16bcce1-4fd4-4832-a1a7-8f780d9c8817.png)
 
 
 
 위의 테스트코드를 실행하면 `backend/build/generated-snippets/{컨트롤러_테스트_이름}/{테스트_함수_이름}` 에 `.adoc` 파일이 생긴다.
 <br><br><br><br>
-# pickpick-api.adoc 파일 생성 후 자동생성된 .adoc 파일에서 사용하고싶은코드 넣기
+## 5. pickpick-api.adoc 파일 생성 후 자동생성된 .adoc 파일에서 사용하고싶은코드 넣기
 
 ![Untitled](https://user-images.githubusercontent.com/55357130/180811886-5d21b272-2527-4ecb-9791-8c5c18d1ae67.png)
 
