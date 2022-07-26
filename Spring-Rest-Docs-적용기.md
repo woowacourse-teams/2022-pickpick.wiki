@@ -1,11 +1,26 @@
+# 개요
 *본 문서는 Rest Docs 가 무엇인지가 아니라, 프로젝트에서의 Rest Docs 사용법을 설명합니다.
+
+본 문서는 아래와 같은 목차를 갖습니다.
+
+1. Rest Docs 간단 설명
+2. 프로젝트에 Rest Docs 적용 방법 설명
+ a. build.gradle에 Rest Docs 관련 의존성을 추가한다. 
+b. test/controller 패키지 내부에 RestDocsSupport.class, RestDocsConfiguration.class 파일을 생성한다.
+c. tc를 생성합니다.
+
+
+<br><br><br><br>
 
 # Rest Docs 간단 설명
 
 - 테스트 코드 기반으로 API 문서를 생성
 - 테스트 코드가 실패하면 문서가 만들어지지 않기 때문에 테스트 코드로 검증된 문서를 보장할 수 있다.
 
-# 의존성 적용해보기
+<br><br><br><br>
+# 프로젝트에 Rest Docs 적용
+## 1. 의존성 적용하기
+build.gradle에 Rest Docs 관련 의존성을 추가합니다.
 
 ### build.gradle
 
@@ -90,8 +105,8 @@ tasks.named('test') {
 }
 
 ```
-
-# 도와주는 코드인 RestDocsConfiguration, RestDocsTestSupport 작성
+<br><br><br><br>
+## 도와주는 코드인 RestDocsConfiguration, RestDocsTestSupport 작성
 
 `/test/java/com.pickpick/controller/RestDocsConfiguration.class`
 
@@ -152,8 +167,8 @@ class RestDocsTestSupport {
 ```
 
 ㄴ> 이 클래스는 앞으로 rest docs에서 사용할 controller test에서 상속받아서 사용할 것이다.
-
-# 테스트 코드 작성
+<br><br><br><br>
+## 테스트 코드 작성
 
 ```java
 @Sql({"/truncate.sql", "/channel.sql", "/channel-subscription.sql"})
@@ -181,14 +196,14 @@ class ChannelControllerTest extends RestDocsTestSupport {
 ```
 
 .andDo() 내부 함수에서 requestHeaders, responseFields 등으로 docs에 대한 설정을 해준다.
-
+<br><br><br><br>
 # .adoc 파일 자동 생성된 것 확인
 ![1](https://user-images.githubusercontent.com/55357130/180811475-d16bcce1-4fd4-4832-a1a7-8f780d9c8817.png)
 
 
 
 위의 테스트코드를 실행하면 `backend/build/generated-snippets/{컨트롤러_테스트_이름}/{테스트_함수_이름}` 에 `.adoc` 파일이 생긴다.
-
+<br><br><br><br>
 # pickpick-api.adoc 파일 생성 후 자동생성된 .adoc 파일에서 사용하고싶은코드 넣기
 
 ![Untitled](https://user-images.githubusercontent.com/55357130/180811886-5d21b272-2527-4ecb-9791-8c5c18d1ae67.png)
@@ -235,16 +250,16 @@ operation::channel-controller-test/find-all[snippets='http-request,request-heade
 .adoc 파일 내부에 `operation::channel-controller-test/find-all[snippets='http-request,request-headers,http-response,response-fields']`  을 작성해야 docs 문서에서 확인할 수 있다.
 
 `operation::{컨트롤러-테스트-이름}/{테스트-함수-이름}[snippets={종류1},{종류2}]` 형식으로 작성한다.
-
+<br><br><br><br>
 ## 문서를 작성완료하면 build하고 서버를 띄운다. [http://localhost:8080/docs/api.html](http://localhost:8080/docs/api.html) 로 접속하면 만들어진 rest docs를 확인할 수 있다.
-
+<br><br><br><br>
 # snippets={}에 어떤 adoc 파일 목록을 넣어야할까?
 
 <img width="690" alt="image" src="https://user-images.githubusercontent.com/55357130/180812260-cc156d75-9e93-46bc-bde5-c3949e0f63e6.png">
 
 
 컨트롤러에 테스트를 작성하고 테스트를 실행하면 build/generated-snippets에 위 사진과 같이 `.adoc` 파일이 생긴다. 이 파일 중 api 문서에 어떤 .adoc을 포함해야할까?
-
+<br><br>
 ### 1. 모든 파일에 있으면 좋을 것 -> HttpRequest(http-request.adoc), HttpResponse(http-response.adoc)
 
 <img width="713" alt="image" src="https://user-images.githubusercontent.com/55357130/180812401-01ecd4bd-c52c-4c08-985b-bcf9b2bb4e68.png">
@@ -253,7 +268,7 @@ operation::channel-controller-test/find-all[snippets='http-request,request-heade
 `operation::channel-controller-test/find-all[snippets='http-request,http-response']` 로 넣어준다면 api docs에서 위 내용을 확인할 수 있다.
 
 기본적인 http-request와 http-response는 파일 내부에 존재하도록 하는 것이 좋겠다.
-
+<br><br>
 ### 2. 해당 API 에 pathVariable이 존재하는 경우 -> PathParameters(path-parameters.adoc)
 
 => 이 때 주의사항: mockMvcBuilder가 아니라 RestDocumentationRequestBuilders를 사용하기
@@ -276,7 +291,7 @@ import static org.springframework.restdocs.request.RequestDocumentation.pathPara
 
 <img width="696" alt="image" src="https://user-images.githubusercontent.com/55357130/180813401-0efccbd4-a7b6-479a-8ca6-a3710b81785d.png">
 
-
+<br><br>
 ### 3. 해당 API 에 requestParam이 존재하는 경우 -> RequestParameters(request-parameters.adoc)
 
 ```java
@@ -298,7 +313,7 @@ import static org.springframework.restdocs.request.RequestDocumentation.pathPara
 `operation::channel-controller-test/find-all[snippets='request-parameters']`
 
 <img width="699" alt="image" src="https://user-images.githubusercontent.com/55357130/180813449-8e0c1a87-6aec-4f12-8ffc-82e2262164cd.png">
-
+<br><br>
 ### 4. 해당 API 에 requestBody가 존재하는 경우 -> RequestFields (request-fields)
 
 ```java
@@ -322,7 +337,7 @@ import static org.springframework.restdocs.request.RequestDocumentation.pathPara
 
 <img width="725" alt="image" src="https://user-images.githubusercontent.com/55357130/180814143-ad714eff-1c42-411e-91df-2a53e918f3da.png">
 
-
+<br><br>
 ### 5. 해당 API에 ResponseBody가 존재하는 경우 → ResponseFields(response-fields)
 
 ```java
@@ -347,7 +362,7 @@ import static org.springframework.restdocs.request.RequestDocumentation.pathPara
 
 <img width="734" alt="image" src="https://user-images.githubusercontent.com/55357130/180814373-74b573a8-c0ce-469b-aabf-70503061a2c9.png">
 
-
+<br><br>
 ### 6. 해당 API 에 AuthorizationToken 처럼 헤더 정보가 존재하는 경우 -> RequestHeader(request-headers)
 
 ```java
