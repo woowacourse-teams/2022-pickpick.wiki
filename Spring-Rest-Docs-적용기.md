@@ -323,7 +323,8 @@ import static org.springframework.restdocs.request.RequestDocumentation.pathPara
 `operation::channel-controller-test/find-all[snippets='request-parameters']`
 
 <img width="699" alt="image" src="https://user-images.githubusercontent.com/55357130/180813449-8e0c1a87-6aec-4f12-8ffc-82e2262164cd.png">
-<br><br>
+<br><br>  
+
 ### 4. 해당 API 에 requestBody가 존재하는 경우 -> RequestFields (request-fields)
 
 ```java
