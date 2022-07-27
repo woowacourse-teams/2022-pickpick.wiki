@@ -14,7 +14,8 @@
 
 
 ## ⚡️ CI/CD
-- [Github Action을 이용한 CI 테스트 자동화](https://github.com/woowacourse-teams/2022-pickpick/wiki/Github-Action%EC%9D%84-%EC%9D%B4%EC%9A%A9%ED%95%9C-CI-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%9E%90%EB%8F%99%ED%99%94)
+- [Github Action을 이용한 CI 테스트 자동화](https://github.com/woowacourse-teams/2022-pickpick/wiki/Github-Action%EC%9D%84-%EC%9D%B4%EC%9A%A9%ED%95%9C-CI-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%9E%90%EB%8F%99%ED%99%94)  
+- [Jenkins로 빌드&배포 자동화하기](https://github.com/woowacourse-teams/2022-pickpick/wiki/Jenkins%EB%A1%9C-%EB%B9%8C%EB%93%9C&%EB%B0%B0%ED%8F%AC-%EC%9E%90%EB%8F%99%ED%99%94%ED%95%98%EA%B8%B0)  
 
 
 ## 👨‍👩‍👧‍👦 팀 문화
