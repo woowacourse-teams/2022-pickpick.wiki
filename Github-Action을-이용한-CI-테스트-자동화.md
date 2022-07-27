@@ -18,74 +18,72 @@
 # 적용한 코드
 
 ```yaml
-# PR 하단 Check Detail 에 표기되는 이름입니다
-name: Backend CI Build Test
+name: 줍줍 백엔드 CI 테스트 자동화
 
 on:
-  # main 브랜치에 push(merge) 발생 && backend 이하 경로에 수정이 일어났을 경우에 적용됩니다
   push:
-    branches: [ main ]
+    branches:
+      - main
+      - release/*
+      - develop
     paths: 'backend/**'
-  # main 브랜치에 PR이 생성되거나, 코드가 추가 PUSH되었고 && backend 이하 경로에 수정이 일어났을 경우에 적용됩니다
   pull_request:
-    branches: [ main ]
+    branches:
+      - main
+      - release/*
+      - develop
     paths: 'backend/**'
 
-# steps 내부에서 매번 backend 경로를 명시하지 않아도 되도록 기본 경로를 설정합니다
 defaults:
   run:
     working-directory: backend
 
-# 수행할 내용을 명시하기 시작합니다
 jobs:
   build:
 
-    # 우분투 최신 버전에서 수행합니다
     runs-on: ubuntu-latest
 
-    # 실제 수행할 내용들을 steps 에 적습니다
     steps:
-
-      # 이름은 Checkout, actions/checkout 라이브러리를 이용해 리포지토리를 check out 합니다
-      - name: Checkout
+      - name: 리포지토리를 가져옵니다
         uses: actions/checkout@v3
-        # Github Repository 에 설정한 Secret 값을 변수로 전달합니다. 이는 해당 라이브러리의 규칙입니다.
         with:
-          token: ${{ secrets.RICH_GITHUB_TOKEN }}
+          token: ${{ secrets.SUBMODULE_TOKEN }}
           submodules: recursive
 
-      # 이름은 Set up JDK 11, setup-java 라이브러리를 이용해 JDK 11을 설정합니다
-      - name: Set up JDK 11
+      - name: JDK 11을 설치합니다
         uses: actions/setup-java@v3
         with:
           java-version: '11'
           distribution: 'temurin'
 
-      # 이름은 Set Timezone as Asia/Seoul, 타임존을 설정합니다
-      - name: Set Timezone as Asia/Seoul
-        uses: zcong1993/setup-timezone@master
-        with:
-          timezone: Asia/Seoul
-
-      # gradlew 실행을 위한 권한을 부여합니다
-      - name: grant permission to gradlew
+      - name: Gradle 명령 실행을 위한 권한을 부여합니다
         run: chmod +x gradlew
 
-      # gradlew 로 빌드를 수행합니다. 
-      # 이 build에는 compileQuerydsl, compileJava, testClasses, test 등이 모두 포함됩니다
-      - name: Build with Gradle
-        run: ./gradlew clean build
+      - name: Gradle build를 수행합니다
+        run: ./gradlew build
 
-      # 정상 완료 여부를 Slack 채널에 메시지로 게시합니다.
-      - name: Alert Result to Slack
+      - name: 테스트 결과를 PR에 코멘트로 등록합니다
+        uses: EnricoMi/publish-unit-test-result-action@v1
+        if: always()
+        with:
+          files: '**/build/test-results/test/TEST-*.xml'
+
+      - name: 테스트 실패 시, 실패한 코드 라인에 Check 코멘트를 등록합니다
+        uses: mikepenz/action-junit-report@v3
+        if: always()
+        with:
+          report_paths: '**/build/test-results/test/TEST-*.xml'
+          token: ${{ github.token }}
+
+      - name: build 실패 시 Slack으로 알립니다
         uses: 8398a7/action-slack@v3
         with:
           status: ${{ job.status }}
-          author_name: Github Action Test by Richie
+          author_name: 백엔드 빌드 실패 알림
           fields: repo, message, commit, author, action, eventName, ref, workflow, job, took
         env:
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
-        if: always()
+        if: failure()
 ```
 
 <br><br>
