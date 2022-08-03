@@ -33,8 +33,8 @@
 - Github 에서 main, release* 브랜치의 파일을 즉시 수정할 수 있습니다
 - 로컬 개발환경에서 main, release* 브랜치에 즉시 push가 가능합니다
 
-<img src="https://user-images.githubusercontent.com/62681566/182725796-cca5e319-e63e-46d9-906c-a8869bd5dbb9.png" width="500px">
-<img src="https://user-images.githubusercontent.com/62681566/182725823-2ffdbb33-e957-40bd-a3dd-caab256dc918.png" width="500px">
+<img src="https://user-images.githubusercontent.com/62681566/182725796-cca5e319-e63e-46d9-906c-a8869bd5dbb9.png" width="800px">
+<img src="https://user-images.githubusercontent.com/62681566/182725823-2ffdbb33-e957-40bd-a3dd-caab256dc918.png" width="800px">
 
 
 <br><br><br><br>
@@ -44,7 +44,7 @@
 - Github 에서 main, release* 브랜치의 파일을 즉시 수정할 수 없습니다
 - 로컬 개발환경에서 main, release* 브랜치에 즉시 push가 불가능합니다
 
-<img src="https://user-images.githubusercontent.com/62681566/182727140-48ac7f9c-7bf9-4e39-b952-6d8dfac6bd9f.png" width="500px">
+<img src="https://user-images.githubusercontent.com/62681566/182727140-48ac7f9c-7bf9-4e39-b952-6d8dfac6bd9f.png" width="800px">
 
 <br><br><br><br>
 
