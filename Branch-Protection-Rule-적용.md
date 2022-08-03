@@ -55,3 +55,5 @@
 - `main`, `release*` 에 대해서 Check가 통과해야한다, 최소 n명의 Approval을 받아야 한다 당의 추가 규칙 적용이 가능하지만,
 개발이 한창 진행중인 환경을 고려했을 때 현재 우리팀에 적용하기엔 과도하다 판단되어 보류하였습니다.
 - [Github 공식문서](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/defining-the-mergeability-of-pull-requests/managing-a-branch-protection-rule)
+
+<br><br><br><br>
