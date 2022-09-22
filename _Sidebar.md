@@ -26,7 +26,8 @@
 ## 📖 가이드  
 - [Slack Github 연동 가이드](https://github.com/woowacourse-teams/2022-pickpick/wiki/Slack-Github-%EC%97%B0%EB%8F%99-%EA%B0%80%EC%9D%B4%EB%93%9C)  
 - [Slack Notion 연동 가이드](https://github.com/woowacourse-teams/2022-pickpick/wiki/Slack-Notion-%EC%97%B0%EB%8F%99-%EA%B0%80%EC%9D%B4%EB%93%9C)  
-- [Branch Protection Rule 적용](https://github.com/woowacourse-teams/2022-pickpick/wiki/Branch-Protection-Rule-%EC%A0%81%EC%9A%A9)  
+- [Branch Protection Rule 적용](https://github.com/woowacourse-teams/2022-pickpick/wiki/Branch-Protection-Rule-%EC%A0%81%EC%9A%A9)
+- [JMeter 가이드](https://github.com/woowacourse-teams/2022-pickpick/wiki/Apache-JMeter-%EA%B0%80%EC%9D%B4%EB%93%9C)  
 
 
 ## 🧶 기타  
