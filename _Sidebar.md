@@ -12,6 +12,7 @@
 - [메시지 조회 API 개발 상세 QueryDSL](https://github.com/woowacourse-teams/2022-pickpick/wiki/%EB%A9%94%EC%8B%9C%EC%A7%80-%EC%A1%B0%ED%9A%8C-API-%EA%B0%9C%EB%B0%9C-%EC%83%81%EC%84%B8---QueryDSL)  
 - [도메인 및 SSL 적용기](https://github.com/woowacourse-teams/2022-pickpick/wiki/%EB%8F%84%EB%A9%94%EC%9D%B8-%EB%B0%8F-SSL-%EC%A0%81%EC%9A%A9%EA%B8%B0-(feat:-gabia,-nginx,-Let's-Encrypt))
 - [SonarQube PR Decoration 적용기](https://github.com/woowacourse-teams/2022-pickpick/wiki/Sonarqube-PR-Decoration-%EC%A0%81%EC%9A%A9%EA%B8%B0)
+- [MySQL 인덱스 커스텀](https://github.com/woowacourse-teams/2022-pickpick/wiki/MySQL-%EC%9D%B8%EB%8D%B1%EC%8A%A4-%EC%B5%9C%EC%A0%81%ED%99%94)  
 
 #### ⚡️ CI/CD
 - [Github Action을 이용한 CI 테스트 자동화](https://github.com/woowacourse-teams/2022-pickpick/wiki/Github-Action%EC%9D%84-%EC%9D%B4%EC%9A%A9%ED%95%9C-CI-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%9E%90%EB%8F%99%ED%99%94)  
