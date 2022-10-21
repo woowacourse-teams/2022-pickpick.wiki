@@ -1,7 +1,15 @@
-우아한테크코스 4기
+<br>
+<br>
+<div align=center>
+  <img width="918" alt="스크린샷 2022-10-21 오전 10 53 17" src="https://user-images.githubusercontent.com/80666066/197092671-88313b6d-c91e-40da-bfd9-f4a31589864c.png">
+</div>
+<br>
+<br>
 
-레벨3 팀프로젝트
+## 🎬 데모데이 발표 모음  
+- [4차 데모](https://youtu.be/VmXdJLkfBVE)  
+- [3차 데모](https://youtu.be/LQOhHfKPuC0)
+- [2차 데모](https://youtu.be/H6rm16DesPo)  
+- [1차 데모](https://youtu.be/6rfkFdJCxDw)
 
-줍줍 팀의 Wiki 페이지입니다!
-
-<img src="https://user-images.githubusercontent.com/62681566/185729970-a8177667-e6a2-4393-83e3-69889ebc406e.png">
+<br>
