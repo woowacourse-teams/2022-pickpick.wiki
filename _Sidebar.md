@@ -27,6 +27,9 @@
 
 ## 👾 API  
 
+#### 📚 전체 API  
+- [Restdocs 바로가기](https://dev.jupjup.site/docs)  
+
 #### ✉️ 메시지  
 - [메시지 목록 조회 API 명세](https://github.com/woowacourse-teams/2022-pickpick/wiki/%5B1%EC%B0%A8-%EC%8A%A4%ED%94%84%EB%A6%B0%ED%8A%B8%5D-%EB%A9%94%EC%8B%9C%EC%A7%80-%EB%AA%A9%EB%A1%9D-%EC%A1%B0%ED%9A%8C-API-%EB%AA%85%EC%84%B8)  
 - [메시지 조회 API 사용법](https://github.com/woowacourse-teams/2022-pickpick/wiki/%EB%A9%94%EC%8B%9C%EC%A7%80-%EC%A1%B0%ED%9A%8C-API-%EC%82%AC%EC%9A%A9%EB%B2%95)  
