@@ -1,5 +1,6 @@
 ## [🏠 Home](https://github.com/woowacourse-teams/2022-pickpick/wiki)  
 
+- [내 워크스페이스에 줍줍 설치하기](https://github.com/woowacourse-teams/2022-pickpick/wiki/%EB%82%B4-%EC%9B%8C%ED%81%AC%EC%8A%A4%ED%8E%98%EC%9D%B4%EC%8A%A4%EB%A1%9C-%EC%A4%8D%EC%A4%8D-%EC%9D%B4%EC%9A%A9%ED%95%98%EA%B8%B0)  
 
 ## 👨‍👩‍👧‍👦 팀 문화
 - [백엔드 코드 스타일 가이드](https://github.com/woowacourse-teams/2022-pickpick/wiki/%EB%B0%B1%EC%97%94%EB%93%9C-%EC%BD%94%EB%93%9C-%EC%8A%A4%ED%83%80%EC%9D%BC-%EA%B0%80%EC%9D%B4%EB%93%9C)  
