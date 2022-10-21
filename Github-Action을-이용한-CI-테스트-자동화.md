@@ -1,7 +1,7 @@
 
 # 개요
 
-- CI, 테스트 자동화를 위한 설정입니다.
+- CI, 테스트 자동화를 위한 설정입니다.
 - Github과 라이브러리가 제공하는 기능을 사용합니다.
 - 특정 이벤트가 발생했을 때, 어떠한 동작을 수행하라 라는 식으로 명시해두기만 하면 됩니다.
 
@@ -43,7 +43,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: 리포지토리를 가져옵니다
+      - name: 레포지토리를 가져옵니다
         uses: actions/checkout@v3
         with:
           token: ${{ secrets.SUBMODULE_TOKEN }}
@@ -131,15 +131,15 @@ defaults:
 ``` 
 
 더 아래에서 명시될 수행 작업들의 기본 경로를 설정해줍니다.
-현재 줍줍의 리포지토리는 루트에 backend, frontend로 구분이되어있기 때문에,
-전체 리포지토리를 clone 해올 경우, backend 경로로 들어가야 gradle build 명령을 수행할 수 있기 때문입니다.
+현재 줍줍의 레포지토리는 루트에 backend, frontend로 구분이되어있기 때문에,
+전체 레포지토리를 clone 해올 경우, backend 경로로 들어가야 gradle build 명령을 수행할 수 있기 때문입니다.
 
 만약 더욱 복잡한 작업이 늘어나게 될 경우, 수행할 작업마다 경로가 달라질 수도 있습니다만
 현재는 불필요하게 같은 경로 선언이 반복되기 보다는 기본 설정을 잡아주는 쪽을 선택해봤씁니다.
 
 <br><br><br><br>
  
-# 리포지토리 Check out
+# 레포지토리 Check out
 
 ```shell
 jobs:
@@ -148,7 +148,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: 리포지토리를 가져옵니다
+      - name: 레포지토리를 가져옵니다
         uses: actions/checkout@v3
         with:
           token: ${{ secrets.SUBMODULE_TOKEN }}
@@ -169,9 +169,9 @@ uses 에는 외부 라이브러리를 활용할 때 해당 라이브러리를 �
 with에는 라이브러리에 대한 추가적인 옵션 또는 설정을 선언해둡니다.
 
 위 예시는 checkout 라이브러리를 활용하는 것인데요,
-팀 프로젝트의 리포지토리는 public 이지만, 내부에서 환경설정 파일을 숨기기 위해
-별도 private 팀 리포지토리를 submodule로 품고 있습니다.
-따라서 checkout 할 때 해당 submodule private 리포지토리도 가져올 수 있도록
+팀 프로젝트의 레포지토리는 public 이지만, 내부에서 환경설정 파일을 숨기기 위해
+별도 private 팀 레포지토리를 submodule로 품고 있습니다.
+따라서 checkout 할 때 해당 submodule private 레포지토리도 가져올 수 있도록
 토큰 설정과 submodule 설정을 with 문에 추가한 모습입니다.
 
 <br><br><br><br>
@@ -184,15 +184,15 @@ with에는 라이브러리에 대한 추가적인 옵션 또는 설정을 선언
 | Anyone with collaborator access to this repository can use these secrets for Actions.
  
 
-Github Action에서 사용될 민감 정보들을 리포지토리 자체에 환경변수처럼 심어두는 설정입니다.
+Github Action에서 사용될 민감 정보들을 레포지토리 자체에 환경변수처럼 심어두는 설정입니다.
 
 Repository의 Settings -> Secrets -> Actions 에 들어가면 추가할 수 있고,
 수정, 삭제도 가능하지만, 수정 시 기존 설정값을 확인할 수는 없습니다.
-또한 포크된 리포지토리에서는 업스트림 리포지토리에 설정된 값을 사용할 수 없습니다.
+또한 포크된 레포지토리에서는 업스트림 레포지토리에 설정된 값을 사용할 수 없습니다.
 보안적으로도 훌륭하게 처리되어 있는 모습이네요.
 
 이번 CI 테스트 자동화에서는 Slack 알림을 위한 Webhook URL,
-서브모듈 checkout 을 위한 private 리포지토리에 접근 권한이 있는 토큰
+서브모듈 checkout 을 위한 private 레포지토리에 접근 권한이 있는 토큰
 이렇게 두 가지 정보를 민감 정보로 숨겨야 해서 Secret 설정을 사용했습니다.
 
 token: ${{ secrets.SUBMODULE_TOKEN }} 와 같이 선언하면
@@ -216,7 +216,7 @@ SUBMODULE_TOKEN 에 설정해둔 값이 자동으로 주입되어 Github Actions
   run: ./gradlew build
 ```
 
-리포지토리를 가져온 이후에 빌드를 진행하기 위한 step들입니다.
+레포지토리를 가져온 이후에 빌드를 진행하기 위한 step들입니다.
 
 JDK를 설치하고, gradlew 명령어 권한을 부여하고, build를 수행합니다.
 gradle의 build 명령어는 다음과 같은 작업들을 순차적으로 수행합니다.
@@ -338,7 +338,7 @@ PR 이벤트에 적용되는 내용들은 PR 페이지에서 볼 수 있기 때�
 merge 이벤트, push 이벤트 등에 대응하는 내용들은 해당하는 별도 페이지가 존재하지 않기 때문에
 결과를 보기 위한 페이지가 없습니다.
 
-따라서 리포지토리의 Actions 탭에 들어가서 수행된 내용을 확인해야 합니다.
+따라서 레포지토리의 Actions 탭에 들어가서 수행된 내용을 확인해야 합니다.
 
 위 이미지에서 빌드 실패한 feat: 채널명 변경 ~ 의 경우, merge 이벤트로 인해 수행되었던 테스트인데,
 실패하여 x표시되어 있고, 이후 hotfix 브랜치에서 처리한 테스트 격리는 정상 완료되었기에 초록색으로 나타나네요.
