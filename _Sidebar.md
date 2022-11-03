@@ -4,6 +4,7 @@
 
 ## 👨‍👩‍👧‍👦 팀 문화
 - [백엔드 코드 스타일 가이드](https://github.com/woowacourse-teams/2022-pickpick/wiki/%EB%B0%B1%EC%97%94%EB%93%9C-%EC%BD%94%EB%93%9C-%EC%8A%A4%ED%83%80%EC%9D%BC-%EA%B0%80%EC%9D%B4%EB%93%9C)  
+- [프론트엔드 코드 스타일 가이드](https://github.com/woowacourse-teams/2022-pickpick/wiki/%ED%94%84%EB%A1%A0%ED%8A%B8%EC%97%94%EB%93%9C-%EC%BD%94%EB%93%9C-%EC%8A%A4%ED%83%80%EC%9D%BC-%EA%B0%80%EC%9D%B4%EB%93%9C)
 
 
 ## 🔧 기술 이야기  
