@@ -2,18 +2,8 @@
 
 - 여러 검색 조건을 동적으로 적용해야 하는 요구사항이 발생했습니다.
 - Spring Data JPA 기술만으로 대응하기 어렵다고 느껴졌습니다.
-- 동적 쿼리 구현을 위한 옵션들 중 MyBatis, Criteria Query, QueryDSL 등을 고려하였습니다.
-- 현재 사용중인 기술스택과 조합이 좋으면서도 레퍼런스가 가장 많은 QueryDSL을 선택했습니다.
 - 메시지 조회 API 개발 전까지 도입되지 않았고, 도입한 당사자들도 아주 익숙하지는 않은 기술이어서 정리해봅니다.
 - 관련 커밋은 [여기](https://github.com/woowacourse-teams/2022-pickpick/commit/dc493a5683403e6ff08754177adeca75c8d5ef34)를 참고해주세요
-
-<br><br>
-
-## 주의사항
-
-- Make it work 에 집중하였습니다.
-- 따라서 Best Practice가 아닐 수 있음에 유의부탁드립니다.
-- 향후 학습을 지속해나가며 코드도, 문서도 개선할 예정입니다.
 
 <br><br>
 
